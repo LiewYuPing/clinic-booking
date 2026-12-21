@@ -1,0 +1,11 @@
+@ClinicApi_HostAddress = http://localhost:5157
+
+GET {{ClinicApi_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{ClinicApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
