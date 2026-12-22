@@ -12,3 +12,6 @@ obj/
 # Flutter / Dart build output (for the app we add next)
 .dart_tool/
 build/
+
+# Analysis output shared with Claude while checking the app
+analyze.txt
