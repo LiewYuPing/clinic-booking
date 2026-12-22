@@ -1,11 +1,65 @@
-@ClinicApi_HostAddress = http://localhost:5157
+# Sample requests for the Clinic API (also handy as a demo script).
+# Start the API first with:  dotnet run
+# Times are always sent as "HH:mm:ss", e.g. "10:00:00".
 
-GET {{ClinicApi_HostAddress}}/openapi/v1.json
-Accept: application/json
+@api = http://localhost:5157/api
+
+### 1. All services
+GET {{api}}/services
+
+### 2. Free slots for General Consultation on a date
+GET {{api}}/services/1/slots?date=2026-12-28
+
+### 3. Book a slot
+POST {{api}}/appointments
+Content-Type: application/json
+
+{
+  "serviceId": 1,
+  "date": "2026-12-28",
+  "startTime": "10:00:00",
+  "patientName": "Ali Bin Abu",
+  "phoneNumber": "012-345 6789",
+  "emailOrIc": "ali@example.com",
+  "notes": "First visit"
+}
+
+### 4. Book the SAME slot again -> 409 Conflict (double booking blocked)
+POST {{api}}/appointments
+Content-Type: application/json
+
+{
+  "serviceId": 1,
+  "date": "2026-12-28",
+  "startTime": "10:00:00",
+  "patientName": "Mei Ling",
+  "phoneNumber": "0198887777",
+  "emailOrIc": "mei@example.com"
+}
+
+### 5. My Bookings by phone number
+GET {{api}}/appointments?phone=0123456789
+
+### 6. Reschedule (replace CLN-XXXXXX with a real reference code)
+PUT {{api}}/appointments/CLN-XXXXXX/reschedule
+Content-Type: application/json
+
+{ "date": "2026-12-29", "startTime": "14:30:00" }
+
+### 7. Cancel
+PUT {{api}}/appointments/CLN-XXXXXX/cancel
+
+### 8. Mark as completed (clinic staff)
+PUT {{api}}/appointments/CLN-XXXXXX/complete
+
+### 9. Revenue by service (JSON, then CSV)
+GET {{api}}/reports/revenue?from=2026-12-01&to=2026-12-31
 
 ###
+GET {{api}}/reports/revenue/csv?from=2026-12-01&to=2026-12-31
 
-GET {{ClinicApi_HostAddress}}/weatherforecast/
-Accept: application/json
+### 10. Appointment log (JSON, then CSV)
+GET {{api}}/reports/appointments?from=2026-12-01&to=2026-12-31
 
 ###
+GET {{api}}/reports/appointments/csv

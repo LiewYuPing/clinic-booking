@@ -10,7 +10,7 @@ builder.Services.AddDbContext<ClinicDbContext>(options =>
 builder.Services.AddControllers().AddJsonOptions(options =>
     options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
-// Allow the Flutter app, which runs on a different part, to call this API
+// Allow the Flutter app, which runs on a different port, to call this API
 
 builder.Services.AddCors(options =>
     options.AddDefaultPolicy(policy => policy.AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod()));

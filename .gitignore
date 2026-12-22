@@ -1,0 +1,14 @@
+# .NET build output (rebuilt by "dotnet build", so never commit it)
+bin/
+obj/
+
+# Editor and Mac files
+.vs/
+.vscode/
+.idea/
+*.user
+.DS_Store
+
+# Flutter / Dart build output (for the app we add next)
+.dart_tool/
+build/
